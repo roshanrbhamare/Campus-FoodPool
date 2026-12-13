@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-brand-50: #fff5ed;
+  --color-brand-100: #ffe8d5;
+  --color-brand-200: #ffcda9;
+  --color-brand-300: #ffab72;
+  --color-brand-400: #fd8e3f;
+  --color-brand-500: #fc8019;
+  --color-brand-600: #e5650a;
+  --color-brand-700: #bd4c0b;
+  --color-ink-900: #1c1c22;
+  --color-ink-700: #3d3d47;
+  --color-ink-500: #686b78;
+  --color-ink-400: #93959f;
+  --color-ink-200: #e3e4e8;
+  --color-ink-100: #f0f0f3;
+  --color-ink-50: #f7f7f9;
+  --color-veg: #1ba672;
+  --color-nonveg: #e23744;
+  --shadow-card: 0 1px 2px rgb(28 28 34 / 0.04), 0 4px 16px rgb(28 28 34 / 0.06);
+  --shadow-lift: 0 8px 28px rgb(28 28 34 / 0.12);
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ink-50 text-ink-900 antialiased; font-feature-settings: 'ss01', 'cv11'; }
+  ::selection { @apply bg-brand-200; }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(252 128 25 / 0.45); } 100% { box-shadow: 0 0 0 10px rgb(252 128 25 / 0); } }
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
