@@ -1,0 +1,26 @@
+# Render Blueprint: one web service serves the API, Socket.IO and the built React app.
+services:
+  - type: web
+    name: campus-foodpool
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend ci --include=dev && npm --prefix backend ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false # e.g. https://campus-foodpool.onrender.com
+      - key: DEMO_MODE
+        value: "true"
+      - key: AUTO_SEED
+        value: "true"
+      - key: SWIGGY_PROVIDER
+        value: mock
+      - key: GEMINI_API_KEY
+        sync: false # optional
